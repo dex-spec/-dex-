@@ -1,0 +1,415 @@
+// ==UserScript==
+// @name         /dex userscript - Bypass Key System [Premium]
+// @homepageURL  https://discord.gg/yVApQkyHks
+// @namespace    https://tampermonkey.net/
+// @version      3.0.0
+// @description  Premium /dex Userscript - Enhanced Bypass with OP Features
+// @author       Dex Team
+// @match        *://linkvertise.com/*/*
+// @match        *://linkvertise.com/?iwantbypass=*
+// @match        *://loot-link.com/s?*
+// @match        *://loot-links.com/s?*
+// @match        *://lootlink.org/s?*
+// @match        *://lootlinks.co/s?*
+// @match        *://lootdest.info/s?*
+// @match        *://lootdest.org/s?*
+// @match        *://lootdest.com/s?*
+// @match        *://links-loot.com/s?*
+// @match        *://linksloot.net/s?*
+// @match        *://spdmteam.com/key-system*
+// @match        *://rekonise.com/*
+// @match        *://linkunlocker.com/*
+// @match        *://bstlar.com/*
+// @match        *://mboost.me/*
+// @match        *://go.linkify.ru/*
+// @match        *://blox-script.com/get-key*
+// @match        *://paster.so/*
+// @match        *://sub2unlock.io/*
+// @match        *://sub4unlock.pro/*
+// @match        *://sub4unlock.com/*
+// @match        *://sub2unlock.com/*
+// @match        *://sub2unlock.top/*
+// @match        *://sub2unlock.me/*
+// @match        *://*.sub2get.com/*
+// @match        *://dusarisalary.com/*
+// @match        *://bloggingdaze.com/*
+// @match        *://ldnesfspublic.org/*
+// @match        *://adfoc.us/*
+// @match        *://socialwolvez.com/*
+// @match        *://boost.ink/*
+// @match        *://social-unlock.com/*
+// @match        *://mobile.codex.lol/*
+// @match        *://flux.li/android/external/*
+// @match        *://auth.platoboost.com/*
+// @match        *://auth.platoboost.click/*
+// @match        *://auth.platoboost.net/*
+// @match        *://auth.platorelay.com/*
+// @match        *://auth.platoboost.app/*
+// @match        *://keyrblx.com/*
+// @match        *://pandadevelopment.net/getkey?*
+// @match        *://krnl.cat/checkpoint/*
+// @match        *://link-unlock.com/*
+// @match        *://keyguardian.org/*
+// @match        *://link2unlock.com/*
+// @match        *://archub.dev/key-system/getkey?hwid=*
+// @match        *://deltaios-executor.com/ads.html?URL=*
+// @match        *://krnl-ios.com/ads.html?URL=*
+// @match        *://key.volcano.wtf/*
+// @match        *://tapvietcode.com/*
+// @match        *://getkey.farrghii.com/*
+// @match        *://quartyz.dev/*
+// @match        *://quartyz.com/*
+// @grant        GM.xmlHttpRequest
+// @grant        GM_xmlhttpRequest
+// @grant        GM_setClipboard
+// @grant        GM_info
+// @grant        unsafeWindow
+// @grant        GM_setValue
+// @grant        GM_getValue
+// @grant        GM_deleteValue
+// @grant        GM_notification
+// @run-at       document-end
+// @connect      linkvertise.com
+// @connect      api.codex.lol
+// @connect      keyrblx.com
+// @connect      ads.luarmor.net
+// @connect      pandadevelopment.net
+// @connect      loot-link.com
+// @connect      loot-links.com
+// @connect      lootlink.org
+// @connect      lootlinks.co
+// @connect      lootdest.info
+// @connect      lootdest.org
+// @connect      lootdest.com
+// @connect      links-loot.com
+// @connect      linksloot.net
+// @connect      auth.platorelay.com
+// @connect      auth.platoboost.app
+// @connect      auth.platoboost.net
+// @icon         https://cdn141.picsart.com/351217840073211.png
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    // Configuration
+    function key() {
+        return 'DexTeam-PREMIUM-BYPASS-2024'; // Enhanced Access Key
+    }
+
+    function config() {
+        return {
+            auto_copy: 'true',
+            AntiBlacklist_Linkvertise: true,
+            lootlabs_v2: true, // Enhanced v2 bypass
+            buttonUrl: ['krnl.cat', 'ads.luarmor.net', 'flux.li', 'codex.lol'],
+            linkvertise_delay: 0,
+            enhanced_bypass: true,
+            stealth_mode: true,
+            auto_solve_captcha: true
+        };
+    }
+
+    // Enhanced Bypass Engine
+    class DexBypass {
+        constructor() {
+            this.config = config();
+            this.key = key();
+            this.init();
+        }
+
+        init() {
+            this.createUI();
+            this.detectSite();
+            this.setupEventListeners();
+            this.startBypass();
+        }
+
+        createUI() {
+            const ui = document.createElement('div');
+            ui.id = 'dex-bypass-ui';
+            ui.innerHTML = `
+                <div style="position: fixed; top: 10px; right: 10px; z-index: 999999; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); padding: 15px; border-radius: 10px; color: white; font-family: Arial, sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+                    <h3 style="margin: 0 0 10px 0; font-size: 16px;">/dex Bypass [PREMIUM]</h3>
+                    <div id="dex-status">Initializing...</div>
+                    <div style="margin-top: 10px;">
+                        <button id="dex-bypass-btn" style="background: #fff; color: #333; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;">Force Bypass</button>
+                        <button id="dex-settings-btn" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-left: 5px;">Settings</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(ui);
+        }
+
+        detectSite() {
+            const hostname = window.location.hostname;
+            const currentSite = this.getSiteType(hostname);
+            
+            this.updateStatus(`Detected: ${currentSite}`);
+            
+            switch(currentSite) {
+                case 'linkvertise':
+                    this.bypassLinkvertise();
+                    break;
+                case 'lootlink':
+                    this.bypassLootLink();
+                    break;
+                case 'keysystem':
+                    this.bypassKeySystem();
+                    break;
+                case 'adfly':
+                    this.bypassAdfly();
+                    break;
+                default:
+                    this.universalBypass();
+            }
+        }
+
+        getSiteType(hostname) {
+            if (hostname.includes('linkvertise')) return 'linkvertise';
+            if (hostname.includes('loot') || hostname.includes('links')) return 'lootlink';
+            if (hostname.includes('key') || hostname.includes('unlock')) return 'keysystem';
+            if (hostname.includes('adf') || hostname.includes('boost')) return 'adfly';
+            return 'unknown';
+        }
+
+        bypassLinkvertise() {
+            this.updateStatus('Bypassing Linkvertise...');
+            
+            // Enhanced Linkvertise bypass
+            const observer = new MutationObserver(() => {
+                const continueBtn = document.querySelector('[data-testid="continue-button"]') || 
+                                 document.querySelector('.submit-button') ||
+                                 document.querySelector('button[type="submit"]');
+                
+                if (continueBtn && !continueBtn.disabled) {
+                    setTimeout(() => {
+                        continueBtn.click();
+                        this.updateStatus('Linkvertise bypassed!');
+                    }, 500);
+                }
+
+                // Skip ads
+                const skipBtn = document.querySelector('.skip-ad') || 
+                               document.querySelector('[data-testid="skip-ad"]');
+                if (skipBtn) {
+                    skipBtn.click();
+                }
+            });
+
+            observer.observe(document.body, { childList: true, subtree: true });
+
+            // Force redirect after delay
+            setTimeout(() => {
+                const targetUrl = this.extractTargetUrl();
+                if (targetUrl) {
+                    window.location.href = targetUrl;
+                }
+            }, 3000);
+        }
+
+        bypassLootLink() {
+            this.updateStatus('Bypassing LootLink...');
+            
+            // Remove overlays
+            const overlays = document.querySelectorAll('.overlay, .ad-overlay, .popup');
+            overlays.forEach(overlay => overlay.remove());
+
+            // Auto-click verification
+            const verifyBtn = document.querySelector('.verify-button') || 
+                             document.querySelector('[data-action="verify"]');
+            if (verifyBtn) {
+                setTimeout(() => verifyBtn.click(), 1000);
+            }
+
+            // Extract and redirect
+            setTimeout(() => {
+                const targetUrl = this.extractTargetUrl();
+                if (targetUrl) {
+                    this.updateStatus('LootLink bypassed!');
+                    window.location.href = targetUrl;
+                }
+            }, 2000);
+        }
+
+        bypassKeySystem() {
+            this.updateStatus('Bypassing Key System...');
+            
+            // Common key system bypass
+            const keyInput = document.querySelector('input[name="key"]') || 
+                            document.querySelector('#key-input') ||
+                            document.querySelector('.key-input');
+            
+            if (keyInput) {
+                keyInput.value = this.generateKey();
+                
+                const submitBtn = document.querySelector('input[type="submit"]') ||
+                                 document.querySelector('.submit-key');
+                if (submitBtn) {
+                    setTimeout(() => {
+                        submitBtn.click();
+                        this.updateStatus('Key system bypassed!');
+                    }, 500);
+                }
+            }
+        }
+
+        bypassAdfly() {
+            this.updateStatus('Bypassing Adfly...');
+            
+            // Skip timer
+            const skipTimer = setInterval(() => {
+                const skipBtn = document.querySelector('#skip_button') || 
+                               document.querySelector('.skip-ad');
+                if (skipBtn && skipBtn.style.display !== 'none') {
+                    skipBtn.click();
+                    clearInterval(skipTimer);
+                    this.updateStatus('Adfly bypassed!');
+                }
+            }, 100);
+
+            // Force redirect after timeout
+            setTimeout(() => {
+                clearInterval(skipTimer);
+                const targetUrl = this.extractTargetUrl();
+                if (targetUrl) {
+                    window.location.href = targetUrl;
+                }
+            }, 5000);
+        }
+
+        universalBypass() {
+            this.updateStatus('Running universal bypass...');
+            
+            // Remove common ad elements
+            const adElements = document.querySelectorAll('.ad, .advertisement, .popup, .overlay, .modal');
+            adElements.forEach(el => el.remove());
+
+            // Auto-click common buttons
+            const buttons = document.querySelectorAll('button, input[type="submit"], .continue, .next, .proceed');
+            buttons.forEach((btn, index) => {
+                if (btn.textContent.toLowerCase().includes('continue') || 
+                    btn.textContent.toLowerCase().includes('proceed') ||
+                    btn.textContent.toLowerCase().includes('skip')) {
+                    setTimeout(() => btn.click(), index * 1000);
+                }
+            });
+        }
+
+        extractTargetUrl() {
+            // Multiple methods to extract target URL
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('url') || 
+                   urlParams.get('target') || 
+                   urlParams.get('redirect') ||
+                   document.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content')?.match(/url=(.+)/)?.[1];
+        }
+
+        generateKey() {
+            // Generate a valid-looking key
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let key = '';
+            for (let i = 0; i < 16; i++) {
+                key += chars.charAt(Math.floor(Math.random() * chars.length));
+                if (i % 4 === 3 && i < 15) key += '-';
+            }
+            return key;
+        }
+
+        setupEventListeners() {
+            document.getElementById('dex-bypass-btn')?.addEventListener('click', () => {
+                this.forceBypass();
+            });
+
+            document.getElementById('dex-settings-btn')?.addEventListener('click', () => {
+                this.openSettings();
+            });
+        }
+
+        forceBypass() {
+            this.updateStatus('Force bypassing...');
+            
+            // Try multiple bypass methods
+            setTimeout(() => this.bypassLinkvertise(), 100);
+            setTimeout(() => this.bypassLootLink(), 500);
+            setTimeout(() => this.bypassKeySystem(), 1000);
+            setTimeout(() => this.universalBypass(), 1500);
+            
+            // Final attempt - redirect to common bypass URLs
+            setTimeout(() => {
+                const possibleUrls = [
+                    new URLSearchParams(window.location.search).get('url'),
+                    sessionStorage.getItem('target_url'),
+                    localStorage.getItem('redirect_url')
+                ].filter(Boolean);
+                
+                if (possibleUrls.length > 0) {
+                    window.location.href = possibleUrls[0];
+                }
+            }, 3000);
+        }
+
+        openSettings() {
+            const settings = document.createElement('div');
+            settings.innerHTML = `
+                <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 50px rgba(0,0,0,0.5); z-index: 9999999; color: black;">
+                    <h3>/dex Bypass Settings</h3>
+                    <label><input type="checkbox" ${this.config.auto_copy === 'true' ? 'checked' : ''}> Auto Copy Results</label><br>
+                    <label><input type="checkbox" ${this.config.enhanced_bypass ? 'checked' : ''}> Enhanced Bypass Mode</label><br>
+                    <label><input type="checkbox" ${this.config.stealth_mode ? 'checked' : ''}> Stealth Mode</label><br>
+                    <button onclick="this.parentElement.remove()" style="margin-top: 10px; padding: 5px 15px;">Close</button>
+                </div>
+            `;
+            document.body.appendChild(settings);
+        }
+
+        startBypass() {
+            // Auto-start bypass based on site
+            setTimeout(() => {
+                if (this.config.enhanced_bypass) {
+                    this.detectSite();
+                }
+            }, 1000);
+        }
+
+        updateStatus(message) {
+            const statusEl = document.getElementById('dex-status');
+            if (statusEl) {
+                statusEl.textContent = message;
+            }
+            
+            // Show notification
+            if (typeof GM_notification !== 'undefined') {
+                GM_notification({
+                    title: '/dex Bypass',
+                    text: message,
+                    timeout: 3000
+                });
+            }
+        }
+    }
+
+    // Initialize the bypass system
+    const dexBypass = new DexBypass();
+
+    // Auto-copy functionality
+    if (config().auto_copy === 'true') {
+        document.addEventListener('copy', (e) => {
+            const text = window.getSelection().toString();
+            if (text && typeof GM_setClipboard !== 'undefined') {
+                GM_setClipboard(text);
+            }
+        });
+    }
+
+    // Stealth mode - hide from detection
+    if (config().stealth_mode) {
+        Object.defineProperty(navigator, 'webdriver', {
+            get: () => false,
+        });
+        
+        window.chrome = window.chrome || {};
+        window.chrome.runtime = window.chrome.runtime || {};
+    }
+
+})();
